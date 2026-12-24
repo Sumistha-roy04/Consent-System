@@ -72,7 +72,7 @@ function showConsents() {
     if (c.status === "Pending") {
       actionHTML = `<button onclick="approveConsent(${index})">Approve</button>`;
     }
-    actionHTML += ` <button onclick="viewConsent()">See Details</button>`;
+    actionHTML += ` <button onclick="viewConsent(${index})">See Details</button>`;
 
     const row = document.createElement("tr");
     row.innerHTML = `<td>${c.procedure}</td><td>${c.status}</td><td>${actionHTML}</td>`;
@@ -89,7 +89,8 @@ function approveConsent(index) {
 }
 
 // Navigate to consent.html
-function viewConsent() {
+function viewConsent(index) {
+  localStorage.setItem("currentConsentIndex", index);
   window.location.href = "consent.html";
 }
 

@@ -47,8 +47,8 @@ button:hover { background:#0096c7; transform:scale(1.05);}
 
 <label style="margin-top:20px;display:block;color:#0077b6;font-weight:bold;">Signature:</label>
 <canvas id="signature"></canvas>
-<button onclick="clearCanvas()">Clear Signature</button>
-<button onclick="saveConsent()">Submit & Save</button>
+<button id="clearBtn" onclick="clearCanvas()">Clear Signature</button>
+<button id="saveBtn" onclick="saveConsent()">Submit & Save</button>
 </div>
 
 <script>
@@ -60,17 +60,36 @@ if(index===null){ alert("No consent selected."); window.location.href="patient_d
 
 let consents=JSON.parse(localStorage.getItem("consentRequests"))||[];
 let consent=consents[index];
+if(!consent || consent.patientUsername!==currentUser.username){ alert("Consent request not found."); window.location.href="patient_dashboard.html"; }
 
 document.querySelector("textarea").value=`I, the undersigned patient, consent to undergo the operation: ${consent.procedure} after being fully informed about procedure, risks, benefits and alternatives.`;
-document.getElementById("opVideo").src=consent.video;
+// Requests may not have a video or audio recording, so only show the players that have one
+const opVideo=document.getElementById("opVideo");
+if(consent.video) opVideo.src=consent.video;
+else opVideo.style.display="none";
 
 const audioPlayer=document.getElementById("consentAudio");
+if(!consent.audioEng && !consent.audioOdia && !consent.audioHindi){
+  audioPlayer.style.display="none";
+  document.querySelector(".language-selector").style.display="none";
+}
 function setLanguage(lang){ audioPlayer.src=consent[lang]; audioPlayer.play(); }
 
 const canvas=document.getElementById('signature');
 const ctx=canvas.getContext('2d');
 let drawing=false;
-canvas.addEventListener('mousedown', e=>{ drawing=true; ctx.moveTo(e.offsetX,e.offsetY); });
+// An approved request is read-only and shows the signature that was saved with it
+const readOnly=consent.status==="Approved";
+if(readOnly){
+  document.getElementById("clearBtn").style.display="none";
+  document.getElementById("saveBtn").style.display="none";
+  if(consent.signature){
+    const saved=new Image();
+    saved.onload=()=>ctx.drawImage(saved,0,0,canvas.width,canvas.height);
+    saved.src=consent.signature;
+  }
+}
+canvas.addEventListener('mousedown', e=>{ if(readOnly) return; drawing=true; ctx.moveTo(e.offsetX,e.offsetY); });
 canvas.addEventListener('mousemove', e=>{ if(drawing){ ctx.lineTo(e.offsetX,e.offsetY); ctx.stroke(); }});
 canvas.addEventListener('mouseup', ()=>drawing=false);
 
