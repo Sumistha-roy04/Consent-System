@@ -76,6 +76,9 @@ if(!consent.audioEng && !consent.audioOdia && !consent.audioHindi){
 function setLanguage(lang){ audioPlayer.src=consent[lang]; audioPlayer.play(); }
 
 const canvas=document.getElementById('signature');
+// Match the drawing area to the displayed size so strokes follow the cursor
+canvas.width=canvas.clientWidth;
+canvas.height=canvas.clientHeight;
 const ctx=canvas.getContext('2d');
 let drawing=false;
 // An approved request is read-only and shows the signature that was saved with it
@@ -89,7 +92,7 @@ if(readOnly){
     saved.src=consent.signature;
   }
 }
-canvas.addEventListener('mousedown', e=>{ if(readOnly) return; drawing=true; ctx.moveTo(e.offsetX,e.offsetY); });
+canvas.addEventListener('mousedown', e=>{ if(readOnly) return; drawing=true; ctx.beginPath(); ctx.moveTo(e.offsetX,e.offsetY); });
 canvas.addEventListener('mousemove', e=>{ if(drawing){ ctx.lineTo(e.offsetX,e.offsetY); ctx.stroke(); }});
 canvas.addEventListener('mouseup', ()=>drawing=false);
 
