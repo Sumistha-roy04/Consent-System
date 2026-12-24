@@ -57,18 +57,20 @@ function showConsents() {
 
   let consents = JSON.parse(localStorage.getItem("consentRequests")) || [];
 
-  // Filter consents for current patient
-  let myConsents = consents.filter(c => c.patientUsername === currentUser.username);
+  // Filter consents for current patient, keeping each one's position in the full list
+  let myConsents = consents
+    .map((consent, index) => ({ consent, index }))
+    .filter(({ consent }) => consent.patientUsername === currentUser.username);
 
   if (myConsents.length === 0) {
     tableBody.innerHTML = "<tr><td colspan='3'>No consent requests yet.</td></tr>";
     return;
   }
 
-  myConsents.forEach((c, idx) => {
+  myConsents.forEach(({ consent: c, index }) => {
     let actionHTML = '';
     if (c.status === "Pending") {
-      actionHTML = `<button onclick="approveConsent(${idx})">Approve</button>`;
+      actionHTML = `<button onclick="approveConsent(${index})">Approve</button>`;
     }
     actionHTML += ` <button onclick="viewConsent()">See Details</button>`;
 
