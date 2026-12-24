@@ -48,7 +48,7 @@ It runs entirely in the browser, with no server and nothing to install.
 | **Patient dashboard** | See your own requests with their status and approve pending ones. The table refreshes every 2 seconds |
 | **Status tracking** | Requests move from Pending to Approved, and the doctor sees the change on their dashboard |
 | **Sample data** | 5 doctors and 20 patients are created on the first visit, so the demo works straight away |
-| **Consent form (prototype)** | A page with a procedure video, audio in English, Odia and Hindi, and a signature pad. The layout and signature code are built, but it isn't connected to the patient dashboard yet |
+| **Consent form** | A page with the consent text, a signature pad, and room for a procedure video and audio in English, Odia and Hindi. Open it from **See Details** to read, sign and submit. The video and audio players appear only when a request has media |
 
 ## 📸 Screenshots
 
@@ -115,7 +115,7 @@ Doctor and patient share data through the browser, so use the **same browser** f
 1. Choose **Doctor** and sign in as `dr_asharma` with the password `doc123`.
 2. Enter the patient username `ananya` and a procedure, then press **Add Consent Request**.
 3. Log out, choose **Patient** and sign in as `ananya` with the password `pat123`.
-4. Press **Approve**. Sign in as the doctor again to see the status change to Approved.
+4. Press **Approve**, or open **See Details** to sign the form and submit it. Sign in as the doctor again to see the status change to Approved.
 
 | Doctor | Patients |
 |---|---|
@@ -134,7 +134,7 @@ Consent-System/
 ├── index.html               # role selection, login and sample data
 ├── doctor_dashboard.html    # create and track consent requests
 ├── patient_dashboard.html   # review and approve requests
-├── consent.html             # consent form prototype: video, audio, signature pad
+├── consent.html             # consent form: text, signature pad, optional video and audio
 ├── register.html            # sign-up page design (not saved yet)
 └── docs/screenshots/
 ```
@@ -149,10 +149,11 @@ The site is static and hosted on GitHub Pages from the `main` branch. To host yo
 - ✅ Doctor and patient login with role checks
 - ✅ Consent requests limited to a doctor's own patients
 - ✅ Patient approval and status tracking
+- ✅ Consent form with a saved signature, opened from **See Details**
 
 **Planned**
-- 🔲 Open the consent form from **See Details**, with real video, audio and a saved signature
-- 🔲 Give every request its own ID, so approvals always match when several patients have requests
+- 🔲 Real procedure videos and audio in the consent form
+- 🔲 Give every request its own ID instead of using its position in the list
 - 🔲 Let patients decline a request or ask a question
 - 🔲 Working registration
 - 🔲 A backend with a database, hashed passwords and an audit trail
